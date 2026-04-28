@@ -1,0 +1,149 @@
+/* StreamGuard Nexus — Global Styles
+   Aesthetic: Military ops terminal / cybersecurity war room
+   Palette: Near-black backgrounds, electric cyan, threat-red, warning-amber
+*/
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-void:       #040608;
+  --bg-deep:       #080c10;
+  --bg-panel:      #0b1118;
+  --bg-raised:     #0f1820;
+  --bg-hover:      #141f2a;
+
+  --cyan:          #00e5ff;
+  --cyan-dim:      #00a8c0;
+  --cyan-glow:     rgba(0, 229, 255, 0.15);
+  --cyan-border:   rgba(0, 229, 255, 0.25);
+
+  --red:           #ff2d55;
+  --red-dim:       #c0203d;
+  --red-glow:      rgba(255, 45, 85, 0.2);
+
+  --amber:         #ffb300;
+  --amber-dim:     #c88c00;
+  --amber-glow:    rgba(255, 179, 0, 0.15);
+
+  --green:         #00e676;
+  --green-dim:     #00a854;
+  --green-glow:    rgba(0, 230, 118, 0.12);
+
+  --text-primary:  #e8f4f8;
+  --text-secondary:#7a9ab0;
+  --text-muted:    #3d5a6e;
+  --text-code:     #00e5ff;
+
+  --font-mono:     'Share Tech Mono', 'Courier New', monospace;
+  --font-display:  'Rajdhani', sans-serif;
+  --font-body:     'Inter', sans-serif;
+
+  --border:        1px solid rgba(0, 229, 255, 0.12);
+  --border-bright: 1px solid rgba(0, 229, 255, 0.35);
+
+  --radius:        4px;
+  --radius-lg:     8px;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+/* Scanline overlay — subtle CRT effect */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--cyan-dim); border-radius: 2px; }
+
+/* Utility classes */
+.font-mono    { font-family: var(--font-mono); }
+.font-display { font-family: var(--font-display); }
+.text-cyan    { color: var(--cyan); }
+.text-red     { color: var(--red); }
+.text-amber   { color: var(--amber); }
+.text-green   { color: var(--green); }
+.text-muted   { color: var(--text-muted); }
+
+/* Glow text effect */
+.glow-cyan {
+  text-shadow: 0 0 8px var(--cyan), 0 0 20px rgba(0,229,255,0.4);
+}
+.glow-red {
+  text-shadow: 0 0 8px var(--red), 0 0 20px rgba(255,45,85,0.4);
+}
+
+/* Panel base */
+.panel {
+  background: var(--bg-panel);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Corner accent on panels */
+.panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 40px; height: 2px;
+  background: var(--cyan);
+}
+.panel::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 2px; height: 40px;
+  background: var(--cyan);
+}
+
+/* Blink animation for live indicators */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(120%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes fade-in-up {
+  from { transform: translateY(10px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes scanline-sweep {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(100vh); }
+}
+
+.animate-blink   { animation: blink 1.2s ease-in-out infinite; }
+.animate-fade-up { animation: fade-in-up 0.4s ease both; }
